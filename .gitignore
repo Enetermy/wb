@@ -1,0 +1,7 @@
+# 你的数据不上传，永远只留在本机
+backup/
+token.txt
+*.tmp
+*.png
+.wbver
+.manifest.body

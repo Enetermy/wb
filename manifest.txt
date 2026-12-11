@@ -1,0 +1,15 @@
+# 工作台版本清单
+# 第一行是版本号，下面的行是「文件 下载地址 字节数」
+# autopull 每 10 秒读一次这个文件，版本号变了就把下面的文件全换一遍
+ver 20261211-2240
+index.html https://aka.doubaocdn.com/s/XIcz4sVjMf 61071
+sw.js https://aka.doubaocdn.com/s/EKVFb5P5w5 3397
+server.py https://aka.doubaocdn.com/s/umPv2KCmbb 15047
+start https://aka.doubaocdn.com/s/EdMgFWVaLW 1311
+autopull https://aka.doubaocdn.com/s/kNmEeYOzu7 2560
+modules/manifest.json https://aka.doubaocdn.com/s/cjvgnCGnkR 56
+modules/retain.js https://aka.doubaocdn.com/s/LSx6pxk5Lw 11778
+modules/todo.js https://aka.doubaocdn.com/s/JMHtHB819a 9786
+modules/term.js https://aka.doubaocdn.com/s/95FEYapxcj 5473
+modules/_template.js https://aka.doubaocdn.com/s/Bv9LMVx43a 6877
+modules/mymod.js https://aka.doubaocdn.com/s/x47XQX0Ptv 6870

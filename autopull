@@ -1,0 +1,80 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# 工作台 · 自动跟随更新
+# 用法：sh autopull        （随便在哪个目录都行）
+# 作用：每 10 秒看一眼版本清单，有新版就把文件换掉，你不用动手
+# 退出：CTRL + C
+
+DIR="$HOME/storage/shared/wb"
+INTERVAL=10
+VERFILE="$DIR/.wbver"
+
+# 清单放在两个地方，哪个通用哪个。Github 国内有时打不开，所以备一个镜像
+SOURCES="https://raw.githubusercontent.com/Enetermy/wb/main/manifest.txt https://cdn.jsdelivr.net/gh/Enetermy/wb@main/manifest.txt"
+
+cd "$DIR" 2>/dev/null || {
+  echo "❌ 找不到目录 $DIR"
+  exit 1
+}
+
+fetch_manifest() {
+  for u in $SOURCES; do
+    out=$(curl -fsSL --max-time 15 -H 'Cache-Control: no-cache' "$u?t=$(date +%s)" 2>/dev/null)
+    if [ -n "$out" ]; then
+      printf '%s\n' "$out"
+      return 0
+    fi
+  done
+  return 1
+}
+
+echo ""
+echo "  工作台自动更新"
+echo "  目录 $DIR"
+echo "  当前版本 $(cat "$VERFILE" 2>/dev/null || echo '（还没同步过）')"
+echo "  每 ${INTERVAL} 秒查一次 · 停止请按 CTRL + C"
+echo ""
+
+while :; do
+  if M=$(fetch_manifest); then
+    V=$(printf '%s\n' "$M" | grep '^ver ' | head -1 | awk '{print $2}')
+    CUR=$(cat "$VERFILE" 2>/dev/null)
+
+    if [ -n "$V" ] && [ "$V" != "$CUR" ]; then
+      echo "[$(date +%H:%M:%S)] 发现新版本 $V"
+      printf '%s\n' "$M" | grep -v '^#' | grep -v '^ver ' | grep -v '^$' > "$DIR/.manifest.body"
+
+      FAILED=0
+      TOUCHED_SERVER=0
+      while read -r PATH_ URL_ BYTES_; do
+        [ -z "$PATH_" ] && continue
+        mkdir -p "$(dirname "$PATH_")"
+        if ! curl -fsSL --max-time 60 -o "$PATH_.part" "$URL_"; then
+          echo "  ✗ $PATH_ 没下下来，下一轮重试"
+          FAILED=1
+          break
+        fi
+        GOT=$(wc -c < "$PATH_.part" | tr -d ' ')
+        if [ "$GOT" != "$BYTES_" ]; then
+          echo "  ✗ $PATH_ 字节不对（拿到 $GOT，应为 $BYTES_），下一轮重试"
+          rm -f "$PATH_.part"
+          FAILED=1
+          break
+        fi
+        mv "$PATH_.part" "$PATH_"
+        echo "  ✓ $PATH_"
+        [ "$PATH_" = "server.py" ] && TOUCHED_SERVER=1
+      done < "$DIR/.manifest.body"
+
+      if [ "$FAILED" = "0" ]; then
+        echo "$V" > "$VERFILE"
+        echo "  已更新到 $V"
+        if [ "$TOUCHED_SERVER" = "1" ]; then
+          echo "  ⚠ server.py 换过了：终端里 CTRL + C 停掉服务，再敲 wb 重启一次"
+        fi
+        echo "  浏览器刷新一下就能看到"
+      fi
+      rm -f "$DIR/.manifest.body"
+    fi
+  fi
+  sleep "$INTERVAL"
+done
