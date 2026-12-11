@@ -1,5 +1,5 @@
-ver 20261212-0145
-index.html https://aka.doubaocdn.com/s/EFiVUYEe9d 78529
+ver 20261212-0210
+index.html https://aka.doubaocdn.com/s/srnjVEfceO 78529
 sw.js https://aka.doubaocdn.com/s/BBJVQrwWd1 3397
 server.py https://aka.doubaocdn.com/s/cxmmTwB7UJ 24631
 start https://aka.doubaocdn.com/s/EdMgFWVaLW 1311
@@ -8,6 +8,6 @@ modules/manifest.json https://aka.doubaocdn.com/s/64uKqT5eqx 67
 modules/retain.js https://aka.doubaocdn.com/s/LSx6pxk5Lw 11778
 modules/todo.js https://aka.doubaocdn.com/s/irW9efPiEz 10054
 modules/term.js https://aka.doubaocdn.com/s/95FEYapxcj 5473
-modules/table.js https://aka.doubaocdn.com/s/3FlwcmLfp3 11679
+modules/table.js https://aka.doubaocdn.com/s/JUIvfp0bZ6 13598
 modules/_template.js https://aka.doubaocdn.com/s/Bv9LMVx43a 6877
 modules/mymod.js https://aka.doubaocdn.com/s/x47XQX0Ptv 6870
