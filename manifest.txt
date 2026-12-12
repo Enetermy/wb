@@ -1,5 +1,5 @@
-ver 20261212-0310
-index.html https://aka.doubaocdn.com/s/dO5CHwzhb5 78954
+ver 20261212-0318
+index.html https://aka.doubaocdn.com/s/M4zIt1Utg3 78934
 sw.js https://aka.doubaocdn.com/s/Fh1l2Ochw2 3480
 server.py https://aka.doubaocdn.com/s/NbA77fCTfl 25008
 start https://aka.doubaocdn.com/s/EdMgFWVaLW 1311
