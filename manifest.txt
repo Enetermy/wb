@@ -1,14 +1,15 @@
-ver 20261212-0318
-index.html https://aka.doubaocdn.com/s/M4zIt1Utg3 78934
-sw.js https://aka.doubaocdn.com/s/Fh1l2Ochw2 3480
-server.py https://aka.doubaocdn.com/s/NbA77fCTfl 25008
+ver 20261212-1047
+index.html https://aka.doubaocdn.com/s/5Bv92mr07g 78934
+sw.js https://aka.doubaocdn.com/s/MXMC2XCGwt 3480
+server.py https://aka.doubaocdn.com/s/uFh7cpj90v 25008
 start https://aka.doubaocdn.com/s/EdMgFWVaLW 1311
 autopull https://aka.doubaocdn.com/s/cZkYjdDevs 4152
-modules/manifest.json https://aka.doubaocdn.com/s/64uKqT5eqx 67
+modules/manifest.json https://aka.doubaocdn.com/s/hIDykP0ctm 75
 modules/retain.js https://aka.doubaocdn.com/s/LSx6pxk5Lw 11778
 modules/todo.js https://aka.doubaocdn.com/s/irW9efPiEz 10054
 modules/term.js https://aka.doubaocdn.com/s/95FEYapxcj 5473
 modules/table.js https://aka.doubaocdn.com/s/NUqQRtGQrz 17210
 modules/_template.js https://aka.doubaocdn.com/s/Bv9LMVx43a 6877
 modules/mymod.js https://aka.doubaocdn.com/s/x47XQX0Ptv 6870
+modules/kb.js https://aka.doubaocdn.com/s/UuvWVN4nBR 17323
 modules/vendor/xlsx.full.min.js https://aka.doubaocdn.com/s/zyagnGVpgL 881727
